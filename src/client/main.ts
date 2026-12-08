@@ -309,6 +309,64 @@ function prefetch() {
   document.addEventListener("focusin", handler);
 }
 
+/* ---------------- Atribuição (UTMs) e formulário de contato ---------------- */
+const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "gbraid", "wbraid"];
+const ATTR_STORE = "p12_attr";
+function captureAttribution(): void {
+  try {
+    const p = new URLSearchParams(location.search);
+    const utm: Record<string, string> = {};
+    for (const k of ATTR_KEYS) { const v = p.get(k); if (v) utm[k] = v.slice(0, 200); }
+    const ref = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer.slice(0, 300) : "";
+    if (Object.keys(utm).length) {
+      localStorage.setItem(ATTR_STORE, JSON.stringify({ utm, landing: (location.pathname + location.search).slice(0, 300), referrer: ref, ts: Date.now() }));
+    } else if (ref && !localStorage.getItem(ATTR_STORE)) {
+      localStorage.setItem(ATTR_STORE, JSON.stringify({ utm: {}, landing: location.pathname.slice(0, 300), referrer: ref, ts: Date.now() }));
+    }
+  } catch { /* storage blocked: ignore */ }
+}
+function getAttribution(): { utm: Record<string, string>; landing: string; referrer: string } {
+  try {
+    const a = JSON.parse(localStorage.getItem(ATTR_STORE) || "null");
+    if (a && Date.now() - a.ts < 90 * 864e5) return { utm: a.utm || {}, landing: a.landing || "", referrer: a.referrer || "" };
+  } catch { /* ignore */ }
+  return { utm: {}, landing: "", referrer: "" };
+}
+
+function leadForm() {
+  const form = $<HTMLFormElement>("#lead-form");
+  if (!form) return;
+  const err = $<HTMLElement>("#lf-erro")!;
+  const f = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nome = f("nome").value.trim();
+    const tel = f("telefone").value.trim();
+    const bad: HTMLInputElement[] = [];
+    if (nome.length < 2) bad.push(f("nome"));
+    if (tel.replace(/\D/g, "").length < 10) bad.push(f("telefone"));
+    for (const n of ["nome", "telefone"]) f(n).setAttribute("aria-invalid", String(bad.includes(f(n))));
+    if (bad.length) {
+      err.textContent = bad[0].name === "nome" ? "Informe seu nome." : "Informe seu WhatsApp com DDD.";
+      err.hidden = false;
+      bad[0].focus();
+      return;
+    }
+    err.hidden = true;
+    const interesse = f("interesse").value;
+    const mensagem = f("mensagem").value.trim();
+    const a = getAttribution();
+    const body = JSON.stringify({
+      formulario: "contato", nome, telefone: tel, website: f("website").value,
+      campos: { Interesse: interesse, Mensagem: mensagem },
+      pagina: location.pathname, landing: a.landing, referrer: a.referrer, utm: a.utm,
+    });
+    fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
+    const text = `Olá! Vim pelo site do Espaço Vital ZethA.\nNome: ${nome}\nWhatsApp: ${tel}\nInteresse: ${interesse}` + (mensagem ? `\nMensagem: ${mensagem}` : "");
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  });
+}
+
 header();
 mobileNav();
 reveal();
@@ -323,3 +381,5 @@ map();
 gallery();
 shelf();
 prefetch();
+captureAttribution();
+leadForm();

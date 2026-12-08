@@ -518,3 +518,21 @@ ul { padding-left: 1.2em; }
   .site-header, .wa-float, .hero__media, .breathe, .site-footer nav { display: none !important; }
   body { background: #fff; }
 }
+
+/* ---------- Formulário de contato ---------- */
+.lead-form { display: grid; gap: 1rem; margin-top: var(--space-s); }
+.field { display: grid; gap: 0.35rem; }
+.field label { font-weight: 600; }
+.field__opt { font-weight: 400; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 3rem; padding: 0.7em 1em; font: 1rem/1.4 var(--font-body); color: var(--ink);
+  background: var(--pearl); border: 1px solid rgb(42 18 51 / 0.35); border-radius: var(--radius-s);
+}
+.field textarea { resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--amethyst); outline-offset: 2px; }
+.field [aria-invalid="true"] { border-color: #b3261e; }
+.field--hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lead-form__error { margin: 0; color: #b3261e; font-weight: 600; }
+.lead-form__note { margin: 0; color: var(--ink-soft); }
+.lead-form .btn { width: 100%; }
+@media (min-width: 40rem) { .lead-form .btn { width: auto; justify-self: start; } }

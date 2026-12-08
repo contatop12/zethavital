@@ -8,6 +8,7 @@ import { SERVICOS, PROFISSIONAIS, ARTIGOS, PRODUTOS } from "../content/data.ts";
 
 interface Env {
   ASSETS: Fetcher;
+  LEAD_WEBHOOK_URL?: string;
 }
 
 type Section = { param: string; base: string; items: { slug: string; legacyKey: string }[] };
@@ -35,9 +36,55 @@ export function legacyRedirect(url: URL): string | null {
   return hit ? `${section.base}${hit.slug}/` : section.base;
 }
 
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "gbraid", "wbraid"];
+const CAMPOS = ["Interesse", "Mensagem"];
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+async function handleLead(request: Request, env: Env, ctx: ExecutionContext, url: URL): Promise<Response> {
+  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  const origin = request.headers.get("origin");
+  if (origin) {
+    let host = "";
+    try { host = new URL(origin).host; } catch { /* Origin: null */ }
+    if (host !== url.host) return json({ ok: false, error: "origin" }, 403);
+  }
+  if (!(request.headers.get("content-type") ?? "").includes("application/json")) return json({ ok: false, error: "json" }, 415);
+  const raw = await request.text();
+  if (raw.length > 10_240) return json({ ok: false, error: "size" }, 413);
+  let b: Record<string, any>;
+  try { b = JSON.parse(raw); if (!b || typeof b !== "object") throw 0; } catch { return json({ ok: false, error: "json" }, 400); }
+  if (str(b.website, 200)) return json({ ok: true });
+  const nome = str(b.nome, 200);
+  const telefone = str(b.telefone, 40);
+  if (nome.length < 2 || telefone.replace(/\D/g, "").length < 10) return json({ ok: false, error: "invalid" }, 422);
+  const campos: Record<string, string> = {};
+  for (const k of CAMPOS) { const v = str(b.campos?.[k], 2000); if (v) campos[k] = v; }
+  const utm: Record<string, string> = {};
+  for (const k of UTM_KEYS) { const v = str(b.utm?.[k], 200); if (v) utm[k] = v; }
+  const payload = JSON.stringify({
+    site: "zethavital", formulario: str(b.formulario, 40) || "contato", nome, telefone, email: "",
+    campos, pagina: str(b.pagina, 300), landing: str(b.landing, 300), referrer: str(b.referrer, 300), utm,
+    recebido_em: new Date().toISOString(),
+  });
+  if (!env.LEAD_WEBHOOK_URL) {
+    console.log("lead recebido, mas LEAD_WEBHOOK_URL não configurada (lead não encaminhado)");
+    return json({ ok: true });
+  }
+  ctx.waitUntil(
+    fetch(env.LEAD_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: payload })
+      .then((r) => { if (!r.ok) console.error("webhook de leads respondeu", r.status); })
+      .catch((e) => console.error("falha ao encaminhar lead", e instanceof Error ? e.message : "erro")),
+  );
+  return json({ ok: true });
+}
+
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/api/lead") return handleLead(request, env, ctx, url);
+    if (url.pathname.startsWith("/api/")) return json({ ok: false, error: "not_found" }, 404);
     const target = legacyRedirect(url);
     if (target) {
       return new Response(null, {

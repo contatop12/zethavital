@@ -132,6 +132,27 @@ function contactSection(titleTag = "h2") {
       ${mapBlock()}</div></div></section>`;
 }
 
+function contactForm() {
+  const opts = ["Agendar atendimento", "Aluguel de salas", "Cursos", "Produtos", "Outro assunto"];
+  return `<section class="section section--tint" id="fale-conosco"><div class="wrap wrap--narrow">
+    <div data-reveal><h2>Fale com a gente</h2>
+    <p class="lead">Preencha os campos e continue a conversa pelo WhatsApp.</p>
+    <form class="lead-form" id="lead-form" novalidate data-wa="${SITE.whatsapp}">
+      <div class="field"><label for="lf-nome">Nome</label>
+        <input id="lf-nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="120"></div>
+      <div class="field"><label for="lf-tel">WhatsApp</label>
+        <input id="lf-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="(11) 90000-0000"></div>
+      <div class="field"><label for="lf-int">Interesse</label>
+        <select id="lf-int" name="interesse">${opts.map((o) => `<option>${o}</option>`).join("")}</select></div>
+      <div class="field"><label for="lf-msg">Mensagem <span class="field__opt">(opcional)</span></label>
+        <textarea id="lf-msg" name="mensagem" rows="4" maxlength="1000"></textarea></div>
+      <div class="field--hp" aria-hidden="true"><label>Não preencha <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="lead-form__error" id="lf-erro" role="alert" hidden></p>
+      <button class="btn btn--wa" type="submit">${ICON.whatsapp}Enviar pelo WhatsApp</button>
+      <p class="lead-form__note"><small>Seus dados são enviados à equipe do ${SITE.name} apenas para responder ao seu pedido. Veja a <a href="/politica-de-privacidade/">política de privacidade</a>.</small></p>
+    </form></div></div></section>`;
+}
+
 function roomsMosaic(cls = "mosaic") {
   const rooms = [1, 2, 3, 4].map((n) => `salas/sala-atual-${n}`);
   const alts = ["Sala de atendimento com sofá, poltrona e janelas amplas", "Sala de atendimento do Espaço Vital ZethA", "Ambiente acolhedor para terapias", "Detalhe da sala de atendimento"];
@@ -594,6 +615,7 @@ export function sobre(): Page {
 export function contato(): Page {
   const main = `${pageHero({ crumbs: [{ name: "Início", path: "/" }, { name: "Contato" }], title: "Contato e localização", lead: "Agende pelo WhatsApp ou visite o Espaço Vital ZethA na Rua Alexandre Dumas, zona sul de São Paulo." })}
   ${contactSection("h2")}
+  ${contactForm()}
   <section class="section section--tint"><div class="wrap">${faqBlock(FAQ_HOME.slice(0, 4), "Antes de vir")}</div></section>`;
   return {
     meta: {
@@ -610,7 +632,7 @@ export function privacidade(): Page {
   <section class="section"><div class="wrap wrap--narrow prose">
     <p>Esta política explica como o ${SITE.name} (CNPJ ${SITE.cnpj}) trata dados pessoais neste site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
     <h2>Dados coletados</h2>
-    <p>Este site não possui formulários, não exige cadastro e não utiliza cookies de rastreamento ou publicidade. Os registros técnicos de acesso (como endereço IP e navegador) são processados pela infraestrutura de hospedagem apenas para segurança e funcionamento do site.</p>
+    <p>Este site não exige cadastro e não utiliza cookies de rastreamento ou publicidade. O formulário da página de contato coleta seu nome, WhatsApp, interesse e mensagem; esses dados são enviados à equipe do Espaço Vital ZethA e armazenados apenas para responder à sua solicitação (LGPD, art. 7º, I e V). Guardamos no seu navegador, sem cookies, a origem do seu acesso (como a campanha pela qual você chegou) para medir a eficácia dos nossos anúncios. Os registros técnicos de acesso (como endereço IP e navegador) são processados pela infraestrutura de hospedagem apenas para segurança e funcionamento do site.</p>
     <h2>Contato pelo WhatsApp e telefone</h2>
     <p>Ao clicar nos botões de WhatsApp, você é direcionado ao aplicativo e inicia uma conversa por iniciativa própria. As informações que você compartilhar serão usadas somente para responder à sua solicitação e organizar agendamentos.</p>
     <h2>Conteúdos de terceiros</h2>
