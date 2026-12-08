@@ -1,0 +1,30 @@
+{
+  "name": "zethavital",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site do Espaço Vital ZethA — gerador estático em TypeScript servido por Cloudflare Workers (static assets).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "media": "tsx scripts/optimize-media.ts",
+    "build": "tsx src/build/build.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p src/worker/tsconfig.json",
+    "dev": "npm run build && wrangler dev",
+    "preview": "npm run build && wrangler dev --remote",
+    "deploy": "npm run build && wrangler deploy",
+    "check": "npm run typecheck && npm run build && tsx scripts/check-dist.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@fontsource-variable/raleway": "^5.2.5",
+    "@fontsource/marcellus": "^5.2.5",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "sharp": "^0.34.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.50.0"
+  }
+}

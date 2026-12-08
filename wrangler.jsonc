@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zethavital",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // O Worker só é executado para as URLs antigas do site em PHP (redirecionamentos 301).
+    "run_worker_first": ["/index.php", "/servico.php", "/profissional.php", "/artigo.php", "/produto.php"]
+  }
+  // Domínio próprio: descomente quando for apontar zethavital.com.br para este Worker
+  // (substitui o site atual — confirme antes).
+  // "routes": [
+  //   { "pattern": "zethavital.com.br", "custom_domain": true },
+  //   { "pattern": "www.zethavital.com.br", "custom_domain": true }
+  // ]
+}
