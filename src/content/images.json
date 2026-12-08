@@ -1,0 +1,365 @@
+{
+ "profissionais/carolina-kawauchi": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#080808"
+ },
+ "profissionais/cicera-iva-pereira": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#080808"
+ },
+ "profissionais/deise-zamboni": {
+  "w": 200,
+  "h": 200,
+  "widths": [
+   200
+  ],
+  "color": "#886868"
+ },
+ "profissionais/humberto-ramos": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#b8a898"
+ },
+ "profissionais/jade-mendes": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#d8c8b8"
+ },
+ "profissionais/larissa-menegon": {
+  "w": 200,
+  "h": 200,
+  "widths": [
+   200
+  ],
+  "color": "#080808"
+ },
+ "profissionais/leticia-fregona": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#c8c8c8"
+ },
+ "profissionais/lucelia-santos": {
+  "w": 200,
+  "h": 200,
+  "widths": [
+   200
+  ],
+  "color": "#e8d8d8"
+ },
+ "profissionais/lucia-singolo": {
+  "w": 384,
+  "h": 220,
+  "widths": [
+   200,
+   400
+  ],
+  "color": "#c8c8c8"
+ },
+ "profissionais/marly-luiza-pereira": {
+  "w": 200,
+  "h": 200,
+  "widths": [
+   200
+  ],
+  "color": "#081838"
+ },
+ "profissionais/mayara-zuza-vieira": {
+  "w": 200,
+  "h": 200,
+  "widths": [
+   200
+  ],
+  "color": "#080808"
+ },
+ "profissionais/nayara-augusti": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#485878"
+ },
+ "profissionais/neide-zamboni": {
+  "w": 200,
+  "h": 200,
+  "widths": [
+   200
+  ],
+  "color": "#a87878"
+ },
+ "profissionais/priscila-karen-s-costa": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#181818"
+ },
+ "profissionais/shirley-yamada": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#181818"
+ },
+ "profissionais/silvia-goncalves-de-almeida": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#080808"
+ },
+ "profissionais/simone-simeeji": {
+  "w": 400,
+  "h": 400,
+  "widths": [
+   200,
+   400
+  ],
+  "color": "#080808"
+ },
+ "profissionais/thais-de-lima-e-silva": {
+  "w": 600,
+  "h": 600,
+  "widths": [
+   200,
+   400,
+   600
+  ],
+  "color": "#181818"
+ },
+ "servicos/consulta-homeopatica": {
+  "w": 160,
+  "h": 160,
+  "widths": [
+   160
+  ],
+  "color": "#987858"
+ },
+ "servicos/consulta-psicanalitica": {
+  "w": 160,
+  "h": 160,
+  "widths": [
+   160
+  ],
+  "color": "#f8f8f8"
+ },
+ "servicos/consulta-psicologica": {
+  "w": 160,
+  "h": 160,
+  "widths": [
+   160
+  ],
+  "color": "#f8f8f8"
+ },
+ "servicos/nutricao-clinica": {
+  "w": 480,
+  "h": 480,
+  "widths": [
+   160,
+   320,
+   480
+  ],
+  "color": "#e8e8d8"
+ },
+ "servicos/psicopedagogia": {
+  "w": 160,
+  "h": 160,
+  "widths": [
+   160
+  ],
+  "color": "#d8e8e8"
+ },
+ "servicos/terapias-orientais": {
+  "w": 480,
+  "h": 480,
+  "widths": [
+   160,
+   320,
+   480
+  ],
+  "color": "#080808"
+ },
+ "produtos/aromaterapia": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   240,
+   480,
+   720
+  ],
+  "color": "#c8c8c8"
+ },
+ "produtos/elixir-harmonizador": {
+  "w": 240,
+  "h": 240,
+  "widths": [
+   240
+  ],
+  "color": "#98b8b8"
+ },
+ "produtos/incensos-indianos": {
+  "w": 720,
+  "h": 720,
+  "widths": [
+   240,
+   480,
+   720
+  ],
+  "color": "#183878"
+ },
+ "produtos/oleo-de-massagem": {
+  "w": 240,
+  "h": 240,
+  "widths": [
+   240
+  ],
+  "color": "#283818"
+ },
+ "produtos/produtos-almazeen": {
+  "w": 480,
+  "h": 480,
+  "widths": [
+   240,
+   480
+  ],
+  "color": "#f8f8f8"
+ },
+ "produtos/sais-de-banho": {
+  "w": 480,
+  "h": 480,
+  "widths": [
+   240,
+   480
+  ],
+  "color": "#f8f8f8"
+ },
+ "artigos/a-doenca-e-a-cura": {
+  "w": 400,
+  "h": 400,
+  "widths": [
+   400
+  ],
+  "color": "#d8c8b8"
+ },
+ "artigos/a-fitoterapia-e-os-profissionais-de-saude": {
+  "w": 400,
+  "h": 397,
+  "widths": [
+   400
+  ],
+  "color": "#080808"
+ },
+ "artigos/ansiedade-e-polaridade": {
+  "w": 400,
+  "h": 400,
+  "widths": [
+   400
+  ],
+  "color": "#282828"
+ },
+ "artigos/homeopatia-e-outras-terapeuticas-energeticas": {
+  "w": 222,
+  "h": 179,
+  "widths": [
+   222
+  ],
+  "color": "#987858"
+ },
+ "salas/sala-atual-1": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "color": "#a8a8a8"
+ },
+ "salas/sala-atual-2": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "color": "#282828"
+ },
+ "salas/sala-atual-3": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "color": "#a8a8a8"
+ },
+ "salas/sala-atual-4": {
+  "w": 1600,
+  "h": 1200,
+  "widths": [
+   480,
+   960,
+   1600
+  ],
+  "color": "#a8a8a8"
+ },
+ "3d/ametista": {
+  "w": 1200,
+  "h": 1200,
+  "widths": [
+   400,
+   800,
+   1200
+  ],
+  "color": "transparent"
+ },
+ "oceano-poster": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   640,
+   1280
+  ],
+  "color": "#d8e8e8"
+ }
+}
