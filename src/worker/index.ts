@@ -4,6 +4,7 @@
  * O Worker só roda primeiro para as URLs do site antigo em PHP (ver run_worker_first
  * em wrangler.jsonc) e as redireciona (301) para as novas URLs, preservando o SEO.
  */
+import { telefoneBrasileiro, temLink } from "./antispam.ts";
 import { SERVICOS, PROFISSIONAIS, ARTIGOS, PRODUTOS } from "../content/data.ts";
 
 interface Env {
@@ -58,9 +59,15 @@ async function handleLead(request: Request, env: Env, ctx: ExecutionContext, url
   if (str(b.website, 200)) return json({ ok: true });
   const nome = str(b.nome, 200);
   const telefone = str(b.telefone, 40);
-  if (nome.length < 2 || telefone.replace(/\D/g, "").length < 10) return json({ ok: false, error: "invalid" }, 422);
+  if (nome.length < 2 || !telefoneBrasileiro(telefone)) return json({ ok: false, error: "invalid" }, 422);
   const campos: Record<string, string> = {};
   for (const k of CAMPOS) { const v = str(b.campos?.[k], 2000); if (v) campos[k] = v; }
+  // Link no nome ou nos campos digitados é spam (cliente não manda link pelo formulário). Mesmo "ok" das outras armadilhas.
+  // Não vale para página, landing, referrer e UTMs, que têm URL de verdade.
+  if (temLink([nome, ...Object.values(campos)].join("\n"))) {
+    console.warn(`[lead] descartado: link no texto (${request.cf?.country ?? "?"})`);
+    return json({ ok: true });
+  }
   const utm: Record<string, string> = {};
   for (const k of UTM_KEYS) { const v = str(b.utm?.[k], 200); if (v) utm[k] = v; }
   const payload = JSON.stringify({

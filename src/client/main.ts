@@ -1,6 +1,7 @@
 /**
  * Interações do site — carregado como módulo (defer). Sem dependências.
  */
+import { telefoneBrasileiro } from "../worker/antispam.ts";
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -344,10 +345,10 @@ function leadForm() {
     const tel = f("telefone").value.trim();
     const bad: HTMLInputElement[] = [];
     if (nome.length < 2) bad.push(f("nome"));
-    if (tel.replace(/\D/g, "").length < 10) bad.push(f("telefone"));
+    if (!telefoneBrasileiro(tel)) bad.push(f("telefone"));
     for (const n of ["nome", "telefone"]) f(n).setAttribute("aria-invalid", String(bad.includes(f(n))));
     if (bad.length) {
-      err.textContent = bad[0].name === "nome" ? "Informe seu nome." : "Informe seu WhatsApp com DDD.";
+      err.textContent = bad[0].name === "nome" ? "Informe seu nome." : "Confira seu WhatsApp: informe um número válido com DDD.";
       err.hidden = false;
       bad[0].focus();
       return;
